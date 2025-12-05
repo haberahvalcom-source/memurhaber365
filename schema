@@ -1,0 +1,367 @@
+<?php
+/**
+ * Plugin Name: Memurhaber365 Anasayfa Yapısal Veri
+ * Description: Memurhaber365.com anasayfasına dinamik ve uygun yapısal veri ekler. Organization ve LocalBusiness şemalarını ayrı olarak tanımlar.
+ * Version: 1.1.0
+ * Author: Sizin Adınız (Memurhaber365.com)
+ * Author URI: https://www.memurhaber365.com
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Direct access not allowed.
+}
+
+/**
+ * Anasayfa için ana yapısal veri ekleme fonksiyonu.
+ * Bu fonksiyon wp_head eylemine bağlanır.
+ */
+function mh365_add_homepage_structured_data() {
+    // Sadece anasayfada çalış
+    if ( ! is_front_page() ) {
+        return;
+    }
+
+    $graph_items = [];
+
+    // Organization şeması (Genel kurumsal kimlik)
+    $organization_schema = mh365_generate_organization_schema();
+    if ( $organization_schema ) {
+        $graph_items[] = $organization_schema;
+    }
+
+    // LocalBusiness şeması (Yerel iş adresi ve iletişim)
+    $localbusiness_schema = mh365_generate_localbusiness_schema();
+     if ( $localbusiness_schema ) {
+        $graph_items[] = $localbusiness_schema;
+    }
+
+    // WebSite şeması
+    $website_schema = mh365_generate_website_schema();
+    if ( $website_schema ) {
+        $graph_items[] = $website_schema;
+    }
+
+    // Anasayfa WebPage şeması
+    $webpage_schema = mh365_generate_homepage_webpage_schema();
+    if ( $webpage_schema ) {
+        $graph_items[] = $webpage_schema;
+    }
+
+    // Anasayfa İçin ItemList şeması (Son yazıları listeler)
+    $itemlist_schema = mh365_generate_homepage_itemlist_schema();
+    if ( $itemlist_schema ) {
+        $graph_items[] = $itemlist_schema;
+    }
+
+    // Eğer grafikte eleman varsa JSON çıktısını oluştur
+    if ( ! empty( $graph_items ) ) {
+        $graph = [
+            "@context" => "https://schema.org",
+            "@graph"   => $graph_items
+        ];
+
+        echo "\n<!-- Memurhaber365 Anasayfa Yapısal Veri Eklentisi Başlangıcı -->\n";
+        // JSON_UNESCAPED_UNICODE: Türkçe karakterleri doğru gösterir.
+        // JSON_UNESCAPED_SLASHES: URL'lerdeki slashları \/ yerine / olarak gösterir.
+        // JSON_PRETTY_PRINT: Daha okunabilir çıktı sağlar (geliştirme/hata ayıklama için faydalı, üretimde kaldırılabilir).
+        echo '<script type="application/ld+json">' . json_encode( $graph, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT ) . '</script>' . "\n";
+        echo "<!-- Memurhaber365 Anasayfa Yapısal Veri Eklentisi Sonu -->\n";
+    }
+}
+add_action( 'wp_head', 'mh365_add_homepage_structured_data' );
+
+/**
+ * Organization şemasını oluşturur (Genel kurumsal bilgiler).
+ * Adres ve iletişim bilgileri LocalBusiness şemasına taşınmıştır.
+ */
+function mh365_generate_organization_schema() {
+    $site_name = "Memurhaber365"; // Sitenizin veya kuruluşunuzun adı
+    $site_url  = "https://www.memurhaber365.com"; // Sitenizin URL'si
+    // LOGO URL ve boyutlarını kendi sitenizdeki logoya göre güncelleyin
+    $logo_url  = "https://www.memurhaber365.com/wp-content/uploads/2024/01/gh_logo.png";
+    $logo_width = 240; // Logonuzun genişliği (Küçük logo/NewsArticle logosu için uygun)
+    $logo_height = 60; // Logonuzun yüksekliği
+
+    $organization_data = [
+        "@type" => "Organization",
+        "name" => $site_name,
+        "alternateName" => ["Memur Haber 365"], // "Memurhaber365" alternateName olarak eklendi
+        "image" => $logo_url, // Genel temsilci resim, logo ile aynı olabilir
+        "url" => $site_url,
+        "logo" => [
+            "@type" => "ImageObject",
+            "url" => $logo_url,
+            "width" => $logo_width,
+            "height" => $logo_height
+        ],
+        "sameAs" => [ // Sosyal medya ve diğer profiller
+            "https://www.facebook.com/taseronson",
+            "https://x.com/memurhaber365_", // Doğru URL olduğundan emin olun
+            "https://www.instagram.com/memurhaber365com/",
+            "https://www.youtube.com/@haberahval", // Bu URL'in doğru profil URL'si olduğundan emin olun
+            "https://www.crunchbase.com/organization/memurhaber365/tech_details",
+            "https://about.me/memurhaber365",
+            "https://muckrack.com/media-outlet/memurhaber365",
+            "https://launch.commons.gc.cuny.edu/tag/memurhaber365-internet-sitesi/"
+            // Diğer relevant profiller buraya eklenebilir (LinkedIn, Wikipedia vb. varsa)
+        ],
+        "potentialAction" => [
+            "@type"       => "SearchAction",
+            "target"      => [
+                "@type"       => "EntryPoint",
+                "urlTemplate" => $site_url . '/?s={search_term_string}' // Sitenizin arama URL yapısı
+            ],
+            "query-input" => "required name=search_term_string"
+        ],
+        "description" => get_bloginfo('description'), // Sitenin tagline'ı
+        "disambiguatingDescription" => get_bloginfo('description'), // Açıklamayı tekrar kullanabilir veya daha detaylı yazabilirsiniz.
+        "slogan" => get_bloginfo('description'), // Sloganınız yoksa description kullanılabilir
+        "identifier" => $site_url, // Organizasyonun tekil tanımlayıcısı, URL olabilir.
+        // "foundingDate" => "YYYY-MM-DD", // Kuruluş tarihi (varsa)
+        "legalName" => $site_name, // Yasal adı
+        "knowsLanguage" => "tr-TR", // Türkçe
+        // Haberler.com örneğindeki diğer policy/ilke alanları (varsa linklerini ekleyin, yoksa bu satırları silin)
+        // Bu politikalar genellikle organizasyonun yayıncılık ilkeleri ile ilgilidir, bu nedenle Organization şemasında kalmaları uygundur.
+        "publishingPrinciples" => "https://www.memurhaber365.com/hakkimizda/",
+        "actionableFeedbackPolicy" => "https://www.memurhaber365.com/iletisim/",
+        "correctionsPolicy" => "https://www.memurhaber365.com/hakkimizda/",
+        "diversityPolicy" => "https://www.memurhaber365.com/kunye/",
+        "ethicsPolicy" => "https://www.memurhaber365.com/hakkimizda/",
+        "knowsAbout" => "https://www.memurhaber365.com/hakkimizda/", // Hakkımızda sayfası gibi
+        "ownershipFundingInfo" => "https://www.memurhaber365.com/kunye/", // Künye sayfası gibi
+        "unnamedSourcesPolicy" => "https://www.memurhaber365.com/gizlilik-politikasi/"
+    ];
+
+    return $organization_data;
+}
+
+/**
+ * LocalBusiness şemasını oluşturur (Adres ve iletişim bilgileri).
+ * Organization şemasından ayrılmıştır.
+ */
+function mh365_generate_localbusiness_schema() {
+     $site_name = "Memurhaber365"; // İşletme adı (Organizasyon adı ile aynı olabilir)
+     $site_url  = "https://www.memurhaber365.com"; // İşletme URL'si (Web sitesi URL'si ile aynı olabilir)
+     // LocalBusiness için genellikle farklı bir görsel kullanılır ama logo da geçerli olabilir.
+     $image_url = "https://www.memurhaber365.com/wp-content/uploads/2024/01/gh_logo.png"; // İşletmeyi temsil eden görsel
+
+    $localbusiness_data = [
+        // İşletme türünü daha spesifik yapabilirsiniz. NewsMediaOrganization gibi.
+        // Ancak sadece "LocalBusiness" belirtmek ve adres eklemek de Google'ın ayrı bir öğe algılamasını sağlar.
+        // Haber kuruluşuysanız NewsMediaOrganization daha uygun olabilir.
+        // "@type" => "NewsMediaOrganization", // Eğer haber kuruluşu ise bu daha spesifik olabilir.
+        "@type" => "Organization", // Genel yerel işletme türü
+        "name" => $site_name,
+        "alternateName" => ["Memur Haber 365"], // "Memurhaber365" alternateName olarak eklendi
+        "url" => $site_url,
+        "image" => $image_url, // İşletmeyi temsil eden bir görsel (logo veya bina fotoğrafı vb.)
+        "address" => [
+            "@type" => "PostalAddress",
+            "addressCountry" => "TR",
+            "addressRegion" => "Antalya",
+            "addressLocality" => "Muratpaşa", // İlçe
+            "streetAddress" => "Şirinyalı Mahallesi İsmet Gökşen Cad. 14 Sokak No:1 Kay Apt. K:1/1",
+            "postalCode" => "07160"
+        ],
+        "telephone" => "+902423020000", // Uluslararası format önerilir
+        "email" => "haberahvalcom@gmail.com", // İletişim e-posta adresi
+         "contactPoint" => [
+            [
+                "@type" => "ContactPoint",
+                "telephone" => "+902423020000", // Uluslararası format önerilir
+                "contactType" => "customer service" // Veya "technical support", "sales" vb.
+                // "areaServed" => "TR" // İsteğe bağlı hizmet alanı
+            ]
+        ],
+         "location" => "Şirinyalı Mahallesi İsmet Gökşen Cad. 14 Sokak No:1 Kay Apt. K:1/1 Muratpaşa / Antalya / Türkiye", // Daha okunur adres (isteğe bağlı)
+         // Eğer çalışma saatleri varsa eklenebilir:
+         // "openingHours" => "Mo-Fr 09:00-17:00",
+         // Eğer bir fiyat aralığı varsa:
+         // "priceRange" => "$$"
+         // Parent organization varsa eklenebilir (bu durumda gerek yok gibi görünüyor)
+         // "parentOrganization" => ["@type" => "Organization", "name" => $site_name]
+		 "sameAs" => [ // Sosyal medya ve diğer profiller
+            "https://www.facebook.com/taseronson",
+            "https://x.com/memurhaber365_", // Doğru URL olduğundan emin olun
+            "https://www.instagram.com/memurhaber365com/",
+            "https://www.youtube.com/@haberahval", // Bu URL'in doğru profil URL'si olduğundan emin olun
+            "https://www.crunchbase.com/organization/memurhaber365/tech_details",
+            "https://about.me/memurhaber365",
+            "https://muckrack.com/media-outlet/memurhaber365",
+            "https://launch.commons.gc.cuny.edu/tag/memurhaber365-internet-sitesi/"
+            // Diğer relevant profiller buraya eklenebilir (LinkedIn, Wikipedia vb. varsa)
+        ],
+        "potentialAction" => [
+            "@type"       => "SearchAction",
+            "target"      => [
+                "@type"       => "EntryPoint",
+                "urlTemplate" => $site_url . '/?s={search_term_string}' // Sitenizin arama URL yapısı
+            ],
+            "query-input" => "required name=search_term_string"
+        ],
+        "description" => get_bloginfo('description'), // Sitenin tagline'ı
+        "disambiguatingDescription" => get_bloginfo('description'), // Açıklamayı tekrar kullanabilir veya daha detaylı yazabilirsiniz.
+        "slogan" => get_bloginfo('description'), // Sloganınız yoksa description kullanılabilir
+        "identifier" => $site_url, // Organizasyonun tekil tanımlayıcısı, URL olabilir.
+        "foundingDate" => "2014-06-15", // Kuruluş tarihi (varsa)
+        "legalName" => $site_name, // Yasal adı
+        "knowsLanguage" => "tr-TR", // Türkçe
+        // Haberler.com örneğindeki diğer policy/ilke alanları (varsa linklerini ekleyin, yoksa bu satırları silin)
+        // Bu politikalar genellikle organizasyonun yayıncılık ilkeleri ile ilgilidir, bu nedenle Organization şemasında kalmaları uygundur.
+        "publishingPrinciples" => "https://www.memurhaber365.com/hakkimizda/",
+        "actionableFeedbackPolicy" => "https://www.memurhaber365.com/iletisim/",
+        "correctionsPolicy" => "https://www.memurhaber365.com/hakkimizda/",
+        "diversityPolicy" => "https://www.memurhaber365.com/kunye/",
+        "ethicsPolicy" => "https://www.memurhaber365.com/hakkimizda/",
+        "knowsAbout" => "https://www.memurhaber365.com/hakkimizda/", // Hakkımızda sayfası gibi
+        "ownershipFundingInfo" => "https://www.memurhaber365.com/kunye/", // Künye sayfası gibi
+        "unnamedSourcesPolicy" => "https://www.memurhaber365.com/gizlilik-politikasi/"
+    ];
+
+    // Haberler.com örneğinde LocalBusiness yerine NewsMediaOrganization kullanıyorlar.
+    // Eğer tam olarak o yapıyı isterseniz @type'ı "NewsMediaOrganization" yapıp adres vs. ekleyebilirsiniz.
+    // Ancak Google genellikle LocalBusiness'ı ayrı bir öğe olarak algılamaya daha yatkındır.
+    // Haber kuruluşu olduğunuz için NewsMediaOrganization tipi de çok uygundur ve LocalBusiness'ın özelliklerini de içerir.
+    // Test ederek hangisinin daha iyi sonuç verdiğini görebilirsiniz. Şimdilik LocalBusiness olarak bırakalım.
+
+    return $localbusiness_data;
+}
+
+
+/**
+ * WebSite şemasını oluşturur.
+ */
+function mh365_generate_website_schema() {
+    $site_url  = home_url( '/' );
+    $site_name = get_bloginfo( 'name' );
+    // WebSite şeması için genellikle sitenin ana logosu veya temsilci bir görsel kullanılır.
+    $logo_url  = "https://www.memurhaber365.com/wp-content/uploads/2024/01/gh_logo.png"; // Logo URL'niz
+
+    $website_data = [
+        "@type"       => "WebSite",
+        "url"         => $site_url,
+        "name"        => $site_name,
+        "alternateName" => ["Memur Haber 365"], // "Memurhaber365" alternateName olarak eklendi
+        "description" => get_bloginfo( 'description' ),
+        "image"       => [ // Haberler.com örneğindeki gibi image ekleyelim
+            "@type"  => "ImageObject",
+            "url"    => $logo_url, // Sitenizin temsilci resmi veya logosu
+            "width"  => 480, // Genellikle 4:3 veya 16:9 oranında büyük bir görsel kullanılır ama logo da kullanılabilir.
+            "height" => 60 // Bu değer logonun yüksekliği ise, width de logoya uygun olmalı (örn: 240x60 veya 480x120 gibi). Haberler.com örneğindeki 480x60 NewsArticle logosu için uygun olabilir, ancak WebSite temsilcisi için daha büyük bir görsel düşünün. Logo kullanacaksanız boyutları logonun asıl boyutları veya uygun bir temsil olmalı.
+        ],
+        "potentialAction" => [
+            "@type"       => "SearchAction",
+            "target"      => [
+                "@type"       => "EntryPoint",
+                "urlTemplate" => $site_url . '/?s={search_term_string}'
+            ],
+            "query-input" => "required name=search_term_string"
+        ]
+        // Publisher alanı @graph yapısında Organization olarak zaten tanımlanıyor ve WebPage şemasında referans veriliyor.
+    ];
+
+    return $website_data;
+}
+
+/**
+ * Anasayfa için WebPage şemasını oluşturur.
+ * isAccessibleForFree ve isPartOf eklenir. Publisher, Organization şemasına referans verir.
+ */
+function mh365_generate_homepage_webpage_schema() {
+     $site_url  = home_url( '/' );
+     $site_name = get_bloginfo( 'name' );
+     // Publisher logosu, Organization şemasındaki logo ile aynı olmalıdır.
+     $logo_url  = "https://www.memurhaber365.com/wp-content/uploads/2024/01/gh_logo.png"; // Logo URL'niz
+
+    $webpage_data = [
+        "@type" => "WebPage",
+        "headline" => $site_name . " - " . get_bloginfo( 'description' ), // Anasayfa başlığı
+        "url" => $site_url,
+        // İsteğe bağlı: Anahtar kelimeler eklenebilir (örnekteki "keywords" alanı gibi)
+		"keywords" => ["type:front", "ssts:home", "Memurhaber365"], // "Memurhaber365" keyword'ü eklendi
+        // İsterseniz kendi anahtar kelimelerinizi ekleyebilirsiniz:
+        // "keywords" => ["memur haber", "Memurhaber365", "son dakika", "kamu haber", "antalya haberleri"],
+        "isAccessibleForFree" => true, // İçeriğin ücretsiz olduğunu belirtir
+        "isPartOf" => [ // Haberler.com örneğindeki yapıya benzer
+            "@type" => ["CreativeWork", "Product"], // CreativeWork veya Product olabilir, duruma göre seçin. Haber sitesi için CreativeWork daha uygun.
+            "name" => $site_name,
+            // productID, sitenizi veya yayınınızı temsil eden unique bir ID olabilir.
+            // Alan adından türetilmiş basit bir ID kullanmak yaygındır.
+            "productID" => str_replace('.', '-', parse_url($site_url, PHP_URL_HOST)) . ":basic"
+        ],
+        // Publisher, bu sayfanın yayıncısı olan kuruluşu belirtir.
+        // @graph yapısında tam Organization şeması olduğu için burada basit bir referans yeterlidir.
+        "publisher" => [
+            "@type" => "Organization",
+            "name" => "Memurhaber365", // Organization şemasındaki ad ile aynı olmalı
+            // Publisher logosu genellikle NewsArticle için kullanılan logo boyutlarına benzer (480x60 gibi)
+            "logo" => [
+                "@type" => "ImageObject",
+                 "url" => $logo_url,
+                 "width" => 480, // NewsArticle publisher logosu için önerilen boyut
+                 "height" => 60 // NewsArticle publisher logosu için önerilen boyut
+            ]
+        ]
+        // @id alanı, eğer bu objeye başka yerden referans verilecekse eklenebilir.
+        // Sadece anasayfa için olduğundan ve Article şeması kaldırıldığından burada @id eklemeye gerek yok.
+        // Eğer isPartOf veya publisher alanlarında tam objeyi değil de @id ile referans vermek isterseniz,
+        // o zaman ilgili şemalara bir "@id" ekleyip burada o id'yi kullanmanız gerekir.
+        // Örnek: "publisher" => ["@id" => "https://www.memurhaber365.com/#organization"]
+        // Ve Organization şemasına "@id" => "https://www.memurhaber365.com/#organization" eklemeniz gerekir.
+        // Mevcut basit referans (@type, name, logo) @graph içinde geçerli bir kullanım şeklidir.
+    ];
+
+    return $webpage_data;
+}
+
+/**
+ * Anasayfa için ItemList şeması (Son yazıları listeler).
+ * Haberler.com örneğindeki ItemList yapısını takip eder.
+ */
+function mh365_generate_homepage_itemlist_schema() {
+    // Haberler.com örneği 23 yazı listeliyor, biz de benzer bir sayı kullanalım.
+    $args = [
+        'posts_per_page' => 25, // Gösterilecek yazı sayısı
+        'post_status'    => 'publish',
+        'orderby'        => 'date',
+        'order'          => 'DESC',
+        'has_password'   => false, // Parolalı yazıları hariç tut
+        'post_type'      => 'post', // Sadece yazı tipindeki gönderileri al
+        'ignore_sticky_posts' => true // Sabitlenmiş yazıları en üstte gösterme, sıralamayı tarihe göre yap
+    ];
+    $recent_posts_query = new WP_Query($args);
+    $items = [];
+    $position = 1;
+
+    if ($recent_posts_query->have_posts()) {
+        while ($recent_posts_query->have_posts()) {
+            $recent_posts_query->the_post();
+            // Haberler.com örneğindeki ItemList yapısı çok basit: Sadece URL'yi ListItem içine koyuyor.
+            // İç içe Article objesi eklemiyor. Biz de bu yapıyı takip ediyoruz.
+            $items[] = [
+                "@type"    => "ListItem",
+                "position" => $position++,
+                "url"      => get_permalink() // Yazının URL'si
+            ];
+        }
+        wp_reset_postdata();
+    }
+
+    if (empty($items)) {
+        return null; // Liste boşsa ItemList şeması oluşturma
+    }
+
+    $item_list_data = [
+        "@type" => "ItemList",
+        "itemListElement" => $items
+        // Haberler.com örneğinde ItemList'in name, description, url gibi alanları yok.
+        // Sadece listenin kendisi var. Biz de bu yapıyı takip ediyoruz.
+    ];
+
+    return $item_list_data;
+}
+
+// Kategori, tekil yazı vb. şema fonksiyonları bu versiyonda kaldırılmıştır.
+// Eğer daha sonra ihtiyacınız olursa tekrar eklenebilir.
+
+?>
