@@ -1,367 +1,151 @@
 <?php
 /**
- * Plugin Name: Memurhaber365 Anasayfa Yapısal Veri
- * Description: Memurhaber365.com anasayfasına dinamik ve uygun yapısal veri ekler. Organization ve LocalBusiness şemalarını ayrı olarak tanımlar.
- * Version: 1.1.0
- * Author: Sizin Adınız (Memurhaber365.com)
- * Author URI: https://www.memurhaber365.com
+ * Plugin Name: Otomatik Yapısal Veri Eklentisi
+ * Description: WordPress yazılarına otomatik olarak belirli bir yapısal veri ekler.
+ * Version: 1.0.0
+ * Author: Senin Adın
  */
 
-if ( ! defined( 'ABSPATH' ) ) {
-    exit; // Direct access not allowed.
-}
+// Yapısal veriyi tanımlama
+function otomatik_yapısal_veri_ekle( $content ) {
+    if ( is_singular( 'post' ) ) {
+        $news_article = '<script type="application/ld+json"> {
+            "@context": "https://schema.org",
+            "@type": "NewsArticle",
+            "headline": "Gazipa\u015fa\u2019da Y\u00f6r\u00fcklerin 5 ayl\u0131k yayla mesaisi ba\u015flad\u0131",
+            "name": "Gazipa\u015fa\u2019da Y\u00f6r\u00fcklerin 5 ayl\u0131k yayla mesaisi ba\u015flad\u0131",
+            "inLanguage": "tr-TR",
+            "mainEntityOfPage": {
+                "@type": "WebPage",
+                "@id": "https://www.memurhaber365.com/gazipasada-yoruklerin-5-aylik-yayla-mesaisi-basladi/529910"
+            },
+            "datePublished": "2025-05-19T17:30:00+03:00",
+            "dateModified": "2025-05-19T17:30:26+03:00",
+            "description": "Antalya\u2019n\u0131n Gazipa\u015fa il\u00e7esinde hayvanc\u0131l\u0131kla u\u011fra\u015fan Y\u00f6r\u00fckler, geleneksel yayla g\u00f6\u00e7\u00fcn\u00fc ba\u015flatt\u0131. S\u0131caklar\u0131n artmas\u0131yla Toroslar\u2019\u0131n serin ve verimli ya...",
+            "articleBody": "Gazipa\u015fa\u2019da y\u00fczy\u0131llard\u0131r s\u00fcrd\u00fcr\u00fclen geleneksel yayla g\u00f6\u00e7\u00fc ba\u015flad\u0131. \u0130l\u00e7ede hayvanc\u0131l\u0131kla u\u011fra\u015fan Y\u00f6r\u00fckler, k\u00fc\u00e7\u00fckba\u015f hayvanlar\u0131n\u0131 alarak serin ve verimli otlaklara sahip Toros yaylalar\u0131n\u0131n yolunu tuttu. Bahar\u0131n son g\u00fcnlerinde y\u00fckselen s\u0131cakl\u0131klarla birlikte sahil kesimlerinden yola \u00e7\u0131kan s\u00fcr\u00fc sahipleri, Toroslar\u2019\u0131n y\u00fcksek rak\u0131ml\u0131 yaylalar\u0131na ula\u015fmak i\u00e7in zorlu ama bir o kadar da g\u00f6rkemli bir g\u00f6\u00e7 ser\u00fcvenine \u00e7\u0131k\u0131yor. S\u00fcr\u00fclerin ilerleyi\u015fi, Gazipa\u015fa\u2019n\u0131n do\u011fa harikas\u0131 da\u011f yama\u00e7lar\u0131nda kartpostall\u0131k manzaralar olu\u015fturuyor.\r\n\r\nGeleneksel y\u00f6ntemlerle s\u00fcren yayla yolculu\u011fu boyunca kimi zaman dinlenmek i\u00e7in mola veren \u00fcreticiler, hem hayvanlar\u0131n\u0131 kavurucu s\u0131caklardan koruyor hem de daha kaliteli otlaklarda beslenmelerini sa\u011fl\u0131yor. Y\u00f6r\u00fck k\u00fclt\u00fcr\u00fcn\u00fcn hala canl\u0131 tutuldu\u011fu Gazipa\u015fa\u2019da, Toroslar\u2019\u0131n eteklerine ta\u015f\u0131nan bu gelenek, hem b\u00f6lgenin tar\u0131m ve hayvanc\u0131l\u0131\u011f\u0131na hem de k\u00fclt\u00fcrel miras\u0131na katk\u0131 sa\u011flamaya devam ediyor.",
+            "articleSection": "EKONOM\u0130",
+            "wordCount": 184,
+            "genre": "news",
+            "isFamilyFriendly": "True",
+            "publishingPrinciples": "https://www.memurhaber365.com/gizlilik-ilkeleri",
+            "typicalAgeRange": "7-",
+            "image": {
+                "@type": "ImageObject",
+                "url": "https://www.memurhaber365.com/images/haberler/2025/05/682b40822374a_gazipasada-yoruklerin-5-aylik-yayla-mesaisi-basladi.jpg",
+                "width": 1280,
+                "height": 720,
+                "caption": "Gazipa\u015fa\u2019da Y\u00f6r\u00fcklerin 5 ayl\u0131k yayla mesaisi ba\u015flad\u0131"
+            },
+            "author": {
+                "@type": "Person",
+                "name": "Bar\u0131\u015f Can Safa",
+                "url": "https://www.memurhaber365.com/editor/baris-can-safa",
+                "image": {
+                    "@type": "ImageObject",
+                    "url": "https://www.memurhaber365.com/images/default/profile.jpg",
+                    "width": 128,
+                    "height": 128,
+                    "caption": "Bar\u0131\u015f Can Safa"
+                }
+            },
+            "@id": "https://www.memurhaber365.com/gazipasada-yoruklerin-5-aylik-yayla-mesaisi-basladi/529910#richSnippet"
+        }</script>';
 
-/**
- * Anasayfa için ana yapısal veri ekleme fonksiyonu.
- * Bu fonksiyon wp_head eylemine bağlanır.
- */
-function mh365_add_homepage_structured_data() {
-    // Sadece anasayfada çalış
-    if ( ! is_front_page() ) {
-        return;
-    }
-
-    $graph_items = [];
-
-    // Organization şeması (Genel kurumsal kimlik)
-    $organization_schema = mh365_generate_organization_schema();
-    if ( $organization_schema ) {
-        $graph_items[] = $organization_schema;
-    }
-
-    // LocalBusiness şeması (Yerel iş adresi ve iletişim)
-    $localbusiness_schema = mh365_generate_localbusiness_schema();
-     if ( $localbusiness_schema ) {
-        $graph_items[] = $localbusiness_schema;
-    }
-
-    // WebSite şeması
-    $website_schema = mh365_generate_website_schema();
-    if ( $website_schema ) {
-        $graph_items[] = $website_schema;
-    }
-
-    // Anasayfa WebPage şeması
-    $webpage_schema = mh365_generate_homepage_webpage_schema();
-    if ( $webpage_schema ) {
-        $graph_items[] = $webpage_schema;
-    }
-
-    // Anasayfa İçin ItemList şeması (Son yazıları listeler)
-    $itemlist_schema = mh365_generate_homepage_itemlist_schema();
-    if ( $itemlist_schema ) {
-        $graph_items[] = $itemlist_schema;
-    }
-
-    // Eğer grafikte eleman varsa JSON çıktısını oluştur
-    if ( ! empty( $graph_items ) ) {
-        $graph = [
-            "@context" => "https://schema.org",
-            "@graph"   => $graph_items
-        ];
-
-        echo "\n<!-- Memurhaber365 Anasayfa Yapısal Veri Eklentisi Başlangıcı -->\n";
-        // JSON_UNESCAPED_UNICODE: Türkçe karakterleri doğru gösterir.
-        // JSON_UNESCAPED_SLASHES: URL'lerdeki slashları \/ yerine / olarak gösterir.
-        // JSON_PRETTY_PRINT: Daha okunabilir çıktı sağlar (geliştirme/hata ayıklama için faydalı, üretimde kaldırılabilir).
-        echo '<script type="application/ld+json">' . json_encode( $graph, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT ) . '</script>' . "\n";
-        echo "<!-- Memurhaber365 Anasayfa Yapısal Veri Eklentisi Sonu -->\n";
-    }
-}
-add_action( 'wp_head', 'mh365_add_homepage_structured_data' );
-
-/**
- * Organization şemasını oluşturur (Genel kurumsal bilgiler).
- * Adres ve iletişim bilgileri LocalBusiness şemasına taşınmıştır.
- */
-function mh365_generate_organization_schema() {
-    $site_name = "Memurhaber365"; // Sitenizin veya kuruluşunuzun adı
-    $site_url  = "https://www.memurhaber365.com"; // Sitenizin URL'si
-    // LOGO URL ve boyutlarını kendi sitenizdeki logoya göre güncelleyin
-    $logo_url  = "https://www.memurhaber365.com/wp-content/uploads/2024/01/gh_logo.png";
-    $logo_width = 240; // Logonuzun genişliği (Küçük logo/NewsArticle logosu için uygun)
-    $logo_height = 60; // Logonuzun yüksekliği
-
-    $organization_data = [
-        "@type" => "Organization",
-        "name" => $site_name,
-        "alternateName" => ["Memur Haber 365"], // "Memurhaber365" alternateName olarak eklendi
-        "image" => $logo_url, // Genel temsilci resim, logo ile aynı olabilir
-        "url" => $site_url,
-        "logo" => [
-            "@type" => "ImageObject",
-            "url" => $logo_url,
-            "width" => $logo_width,
-            "height" => $logo_height
-        ],
-        "sameAs" => [ // Sosyal medya ve diğer profiller
-            "https://www.facebook.com/taseronson",
-            "https://x.com/memurhaber365_", // Doğru URL olduğundan emin olun
-            "https://www.instagram.com/memurhaber365com/",
-            "https://www.youtube.com/@haberahval", // Bu URL'in doğru profil URL'si olduğundan emin olun
+        $organization = '<script type="application/ld+json">{
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "Memurhaber365",
+            "alternateName": "Güncel Haberler",
+            "url": "https://www.memurhaber365.com",
+            "sameAs": [
+                "https://www.facebook.com/memurhaber365com",
+                "https://x.com/memurhaber365_",
+                "https://www.instagram.com/memurhaber365",
+            	"https://api.whatsapp.com/send?phone=05491995960",
             "https://www.crunchbase.com/organization/memurhaber365/tech_details",
-            "https://about.me/memurhaber365",
-            "https://muckrack.com/media-outlet/memurhaber365",
-            "https://launch.commons.gc.cuny.edu/tag/memurhaber365-internet-sitesi/"
-            // Diğer relevant profiller buraya eklenebilir (LinkedIn, Wikipedia vb. varsa)
-        ],
-        "potentialAction" => [
-            "@type"       => "SearchAction",
-            "target"      => [
-                "@type"       => "EntryPoint",
-                "urlTemplate" => $site_url . '/?s={search_term_string}' // Sitenizin arama URL yapısı
+            	"https://about.me/memurhaber365",
+            	"https://muckrack.com/media-outlet/memurhaber365",
+            	"https://launch.commons.gc.cuny.edu/tag/memurhaber365-internet-sitesi/"
             ],
-            "query-input" => "required name=search_term_string"
-        ],
-        "description" => get_bloginfo('description'), // Sitenin tagline'ı
-        "disambiguatingDescription" => get_bloginfo('description'), // Açıklamayı tekrar kullanabilir veya daha detaylı yazabilirsiniz.
-        "slogan" => get_bloginfo('description'), // Sloganınız yoksa description kullanılabilir
-        "identifier" => $site_url, // Organizasyonun tekil tanımlayıcısı, URL olabilir.
-        // "foundingDate" => "YYYY-MM-DD", // Kuruluş tarihi (varsa)
-        "legalName" => $site_name, // Yasal adı
-        "knowsLanguage" => "tr-TR", // Türkçe
-        // Haberler.com örneğindeki diğer policy/ilke alanları (varsa linklerini ekleyin, yoksa bu satırları silin)
-        // Bu politikalar genellikle organizasyonun yayıncılık ilkeleri ile ilgilidir, bu nedenle Organization şemasında kalmaları uygundur.
-        "publishingPrinciples" => "https://www.memurhaber365.com/hakkimizda/",
-        "actionableFeedbackPolicy" => "https://www.memurhaber365.com/iletisim/",
-        "correctionsPolicy" => "https://www.memurhaber365.com/hakkimizda/",
-        "diversityPolicy" => "https://www.memurhaber365.com/kunye/",
-        "ethicsPolicy" => "https://www.memurhaber365.com/hakkimizda/",
-        "knowsAbout" => "https://www.memurhaber365.com/hakkimizda/", // Hakkımızda sayfası gibi
-        "ownershipFundingInfo" => "https://www.memurhaber365.com/kunye/", // Künye sayfası gibi
-        "unnamedSourcesPolicy" => "https://www.memurhaber365.com/gizlilik-politikasi/"
-    ];
+            "address": {
+                "@type": "PostalAddress",
+                "addressRegion": "TR",
+                "addressCountry": "TR",
+                "addressLocality": "ANTALYA",
+                "streetAddress": "\u015eirinyal\u0131 Mahallesi \u0130smet G\u00f6k\u015fen Cad. 1491 Sokak No:31 Kaya Apt. K:1/1\u00a0\u00a0Muratpa\u015fa,\u00a0Antalya",
+                "postalCode": "07160"
+            },
+            "telephone": "0 (242) 322-0000",
+            "email": "habervaka@gmail.com",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://www.memurhaber365.com/wp-content/uploads/2024/01/gh_logo.png",
+                "width": 240,
+                "height": 60,
+                "caption": "Memurhaber365"
+            },
+            "image": {
+                "@type": "ImageObject",
+                "url": "https://www.memurhaber365.com/wp-content/uploads/2024/01/gh_logo.png",
+                "width": 240,
+                "height": 60,
+                "caption": "Memurhaber365"
+            }
+        }</script>';
 
-    return $organization_data;
+       // $content .= $news_article;
+        $content .= $organization;
+    }
+    return $content;
 }
-
+add_filter( 'the_content', 'otomatik_yapısal_veri_ekle' );
 /**
- * LocalBusiness şemasını oluşturur (Adres ve iletişim bilgileri).
- * Organization şemasından ayrılmıştır.
+ * Sadece 'Künye' sayfasına 'NewsMediaOrganization' yapısal verisini ekler.
+ * Bu fonksiyon, veriyi <head> bölümüne ekler.
  */
-function mh365_generate_localbusiness_schema() {
-     $site_name = "Memurhaber365"; // İşletme adı (Organizasyon adı ile aynı olabilir)
-     $site_url  = "https://www.memurhaber365.com"; // İşletme URL'si (Web sitesi URL'si ile aynı olabilir)
-     // LocalBusiness için genellikle farklı bir görsel kullanılır ama logo da geçerli olabilir.
-     $image_url = "https://www.memurhaber365.com/wp-content/uploads/2024/01/gh_logo.png"; // İşletmeyi temsil eden görsel
-
-    $localbusiness_data = [
-        // İşletme türünü daha spesifik yapabilirsiniz. NewsMediaOrganization gibi.
-        // Ancak sadece "LocalBusiness" belirtmek ve adres eklemek de Google'ın ayrı bir öğe algılamasını sağlar.
-        // Haber kuruluşuysanız NewsMediaOrganization daha uygun olabilir.
-        // "@type" => "NewsMediaOrganization", // Eğer haber kuruluşu ise bu daha spesifik olabilir.
-        "@type" => "Organization", // Genel yerel işletme türü
-        "name" => $site_name,
-        "alternateName" => ["Memur Haber 365"], // "Memurhaber365" alternateName olarak eklendi
-        "url" => $site_url,
-        "image" => $image_url, // İşletmeyi temsil eden bir görsel (logo veya bina fotoğrafı vb.)
-        "address" => [
-            "@type" => "PostalAddress",
-            "addressCountry" => "TR",
-            "addressRegion" => "Antalya",
-            "addressLocality" => "Muratpaşa", // İlçe
-            "streetAddress" => "Şirinyalı Mahallesi İsmet Gökşen Cad. 14 Sokak No:1 Kay Apt. K:1/1",
-            "postalCode" => "07160"
-        ],
-        "telephone" => "+902423020000", // Uluslararası format önerilir
-        "email" => "haberahvalcom@gmail.com", // İletişim e-posta adresi
-         "contactPoint" => [
-            [
-                "@type" => "ContactPoint",
-                "telephone" => "+902423020000", // Uluslararası format önerilir
-                "contactType" => "customer service" // Veya "technical support", "sales" vb.
-                // "areaServed" => "TR" // İsteğe bağlı hizmet alanı
-            ]
-        ],
-         "location" => "Şirinyalı Mahallesi İsmet Gökşen Cad. 14 Sokak No:1 Kay Apt. K:1/1 Muratpaşa / Antalya / Türkiye", // Daha okunur adres (isteğe bağlı)
-         // Eğer çalışma saatleri varsa eklenebilir:
-         // "openingHours" => "Mo-Fr 09:00-17:00",
-         // Eğer bir fiyat aralığı varsa:
-         // "priceRange" => "$$"
-         // Parent organization varsa eklenebilir (bu durumda gerek yok gibi görünüyor)
-         // "parentOrganization" => ["@type" => "Organization", "name" => $site_name]
-		 "sameAs" => [ // Sosyal medya ve diğer profiller
-            "https://www.facebook.com/taseronson",
-            "https://x.com/memurhaber365_", // Doğru URL olduğundan emin olun
-            "https://www.instagram.com/memurhaber365com/",
-            "https://www.youtube.com/@haberahval", // Bu URL'in doğru profil URL'si olduğundan emin olun
-            "https://www.crunchbase.com/organization/memurhaber365/tech_details",
-            "https://about.me/memurhaber365",
-            "https://muckrack.com/media-outlet/memurhaber365",
-            "https://launch.commons.gc.cuny.edu/tag/memurhaber365-internet-sitesi/"
-            // Diğer relevant profiller buraya eklenebilir (LinkedIn, Wikipedia vb. varsa)
-        ],
-        "potentialAction" => [
-            "@type"       => "SearchAction",
-            "target"      => [
-                "@type"       => "EntryPoint",
-                "urlTemplate" => $site_url . '/?s={search_term_string}' // Sitenizin arama URL yapısı
-            ],
-            "query-input" => "required name=search_term_string"
-        ],
-        "description" => get_bloginfo('description'), // Sitenin tagline'ı
-        "disambiguatingDescription" => get_bloginfo('description'), // Açıklamayı tekrar kullanabilir veya daha detaylı yazabilirsiniz.
-        "slogan" => get_bloginfo('description'), // Sloganınız yoksa description kullanılabilir
-        "identifier" => $site_url, // Organizasyonun tekil tanımlayıcısı, URL olabilir.
-        "foundingDate" => "2014-06-15", // Kuruluş tarihi (varsa)
-        "legalName" => $site_name, // Yasal adı
-        "knowsLanguage" => "tr-TR", // Türkçe
-        // Haberler.com örneğindeki diğer policy/ilke alanları (varsa linklerini ekleyin, yoksa bu satırları silin)
-        // Bu politikalar genellikle organizasyonun yayıncılık ilkeleri ile ilgilidir, bu nedenle Organization şemasında kalmaları uygundur.
-        "publishingPrinciples" => "https://www.memurhaber365.com/hakkimizda/",
-        "actionableFeedbackPolicy" => "https://www.memurhaber365.com/iletisim/",
-        "correctionsPolicy" => "https://www.memurhaber365.com/hakkimizda/",
-        "diversityPolicy" => "https://www.memurhaber365.com/kunye/",
-        "ethicsPolicy" => "https://www.memurhaber365.com/hakkimizda/",
-        "knowsAbout" => "https://www.memurhaber365.com/hakkimizda/", // Hakkımızda sayfası gibi
-        "ownershipFundingInfo" => "https://www.memurhaber365.com/kunye/", // Künye sayfası gibi
-        "unnamedSourcesPolicy" => "https://www.memurhaber365.com/gizlilik-politikasi/"
-    ];
-
-    // Haberler.com örneğinde LocalBusiness yerine NewsMediaOrganization kullanıyorlar.
-    // Eğer tam olarak o yapıyı isterseniz @type'ı "NewsMediaOrganization" yapıp adres vs. ekleyebilirsiniz.
-    // Ancak Google genellikle LocalBusiness'ı ayrı bir öğe olarak algılamaya daha yatkındır.
-    // Haber kuruluşu olduğunuz için NewsMediaOrganization tipi de çok uygundur ve LocalBusiness'ın özelliklerini de içerir.
-    // Test ederek hangisinin daha iyi sonuç verdiğini görebilirsiniz. Şimdilik LocalBusiness olarak bırakalım.
-
-    return $localbusiness_data;
-}
-
-
-/**
- * WebSite şemasını oluşturur.
- */
-function mh365_generate_website_schema() {
-    $site_url  = home_url( '/' );
-    $site_name = get_bloginfo( 'name' );
-    // WebSite şeması için genellikle sitenin ana logosu veya temsilci bir görsel kullanılır.
-    $logo_url  = "https://www.memurhaber365.com/wp-content/uploads/2024/01/gh_logo.png"; // Logo URL'niz
-
-    $website_data = [
-        "@type"       => "WebSite",
-        "url"         => $site_url,
-        "name"        => $site_name,
-        "alternateName" => ["Memur Haber 365"], // "Memurhaber365" alternateName olarak eklendi
-        "description" => get_bloginfo( 'description' ),
-        "image"       => [ // Haberler.com örneğindeki gibi image ekleyelim
-            "@type"  => "ImageObject",
-            "url"    => $logo_url, // Sitenizin temsilci resmi veya logosu
-            "width"  => 480, // Genellikle 4:3 veya 16:9 oranında büyük bir görsel kullanılır ama logo da kullanılabilir.
-            "height" => 60 // Bu değer logonun yüksekliği ise, width de logoya uygun olmalı (örn: 240x60 veya 480x120 gibi). Haberler.com örneğindeki 480x60 NewsArticle logosu için uygun olabilir, ancak WebSite temsilcisi için daha büyük bir görsel düşünün. Logo kullanacaksanız boyutları logonun asıl boyutları veya uygun bir temsil olmalı.
-        ],
-        "potentialAction" => [
-            "@type"       => "SearchAction",
-            "target"      => [
-                "@type"       => "EntryPoint",
-                "urlTemplate" => $site_url . '/?s={search_term_string}'
-            ],
-            "query-input" => "required name=search_term_string"
-        ]
-        // Publisher alanı @graph yapısında Organization olarak zaten tanımlanıyor ve WebPage şemasında referans veriliyor.
-    ];
-
-    return $website_data;
-}
-
-/**
- * Anasayfa için WebPage şemasını oluşturur.
- * isAccessibleForFree ve isPartOf eklenir. Publisher, Organization şemasına referans verir.
- */
-function mh365_generate_homepage_webpage_schema() {
-     $site_url  = home_url( '/' );
-     $site_name = get_bloginfo( 'name' );
-     // Publisher logosu, Organization şemasındaki logo ile aynı olmalıdır.
-     $logo_url  = "https://www.memurhaber365.com/wp-content/uploads/2024/01/gh_logo.png"; // Logo URL'niz
-
-    $webpage_data = [
-        "@type" => "WebPage",
-        "headline" => $site_name . " - " . get_bloginfo( 'description' ), // Anasayfa başlığı
-        "url" => $site_url,
-        // İsteğe bağlı: Anahtar kelimeler eklenebilir (örnekteki "keywords" alanı gibi)
-		"keywords" => ["type:front", "ssts:home", "Memurhaber365"], // "Memurhaber365" keyword'ü eklendi
-        // İsterseniz kendi anahtar kelimelerinizi ekleyebilirsiniz:
-        // "keywords" => ["memur haber", "Memurhaber365", "son dakika", "kamu haber", "antalya haberleri"],
-        "isAccessibleForFree" => true, // İçeriğin ücretsiz olduğunu belirtir
-        "isPartOf" => [ // Haberler.com örneğindeki yapıya benzer
-            "@type" => ["CreativeWork", "Product"], // CreativeWork veya Product olabilir, duruma göre seçin. Haber sitesi için CreativeWork daha uygun.
-            "name" => $site_name,
-            // productID, sitenizi veya yayınınızı temsil eden unique bir ID olabilir.
-            // Alan adından türetilmiş basit bir ID kullanmak yaygındır.
-            "productID" => str_replace('.', '-', parse_url($site_url, PHP_URL_HOST)) . ":basic"
-        ],
-        // Publisher, bu sayfanın yayıncısı olan kuruluşu belirtir.
-        // @graph yapısında tam Organization şeması olduğu için burada basit bir referans yeterlidir.
-        "publisher" => [
-            "@type" => "Organization",
-            "name" => "Memurhaber365", // Organization şemasındaki ad ile aynı olmalı
-            // Publisher logosu genellikle NewsArticle için kullanılan logo boyutlarına benzer (480x60 gibi)
-            "logo" => [
-                "@type" => "ImageObject",
-                 "url" => $logo_url,
-                 "width" => 480, // NewsArticle publisher logosu için önerilen boyut
-                 "height" => 60 // NewsArticle publisher logosu için önerilen boyut
-            ]
-        ]
-        // @id alanı, eğer bu objeye başka yerden referans verilecekse eklenebilir.
-        // Sadece anasayfa için olduğundan ve Article şeması kaldırıldığından burada @id eklemeye gerek yok.
-        // Eğer isPartOf veya publisher alanlarında tam objeyi değil de @id ile referans vermek isterseniz,
-        // o zaman ilgili şemalara bir "@id" ekleyip burada o id'yi kullanmanız gerekir.
-        // Örnek: "publisher" => ["@id" => "https://www.memurhaber365.com/#organization"]
-        // Ve Organization şemasına "@id" => "https://www.memurhaber365.com/#organization" eklemeniz gerekir.
-        // Mevcut basit referans (@type, name, logo) @graph içinde geçerli bir kullanım şeklidir.
-    ];
-
-    return $webpage_data;
-}
-
-/**
- * Anasayfa için ItemList şeması (Son yazıları listeler).
- * Haberler.com örneğindeki ItemList yapısını takip eder.
- */
-function mh365_generate_homepage_itemlist_schema() {
-    // Haberler.com örneği 23 yazı listeliyor, biz de benzer bir sayı kullanalım.
-    $args = [
-        'posts_per_page' => 25, // Gösterilecek yazı sayısı
-        'post_status'    => 'publish',
-        'orderby'        => 'date',
-        'order'          => 'DESC',
-        'has_password'   => false, // Parolalı yazıları hariç tut
-        'post_type'      => 'post', // Sadece yazı tipindeki gönderileri al
-        'ignore_sticky_posts' => true // Sabitlenmiş yazıları en üstte gösterme, sıralamayı tarihe göre yap
-    ];
-    $recent_posts_query = new WP_Query($args);
-    $items = [];
-    $position = 1;
-
-    if ($recent_posts_query->have_posts()) {
-        while ($recent_posts_query->have_posts()) {
-            $recent_posts_query->the_post();
-            // Haberler.com örneğindeki ItemList yapısı çok basit: Sadece URL'yi ListItem içine koyuyor.
-            // İç içe Article objesi eklemiyor. Biz de bu yapıyı takip ediyoruz.
-            $items[] = [
-                "@type"    => "ListItem",
-                "position" => $position++,
-                "url"      => get_permalink() // Yazının URL'si
-            ];
+function kunye_sayfasina_ozel_sema_ekle() {
+    // Sadece 'kunye' URL slug'ına sahip sayfada çalışmasını sağlıyoruz.
+    // Eğer sayfanızın URL'i farklıysa (örneğin /kunyemiz), 'kunye' kısmını ona göre değiştirin.
+    if ( is_page( 'kunye' ) ) {
+        $news_media_organization = '<script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "NewsMediaOrganization",
+          "name": "Memurhaber365",
+          "alternateName": "Güncel Haberler",
+          "url": "https://www.memurhaber365.com",
+          "logo": "https://www.memurhaber365.com/wp-content/uploads/gh_logo.png",
+          "founder": "Mehmet Çakır",
+          "foundingDate": "2021-01-29",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Fener Mahallesi",
+            "addressLocality": "Muratpaşa",
+            "addressRegion": "Antalya",
+            "postalCode": "07070",
+            "addressCountry": "TR"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+90-242-2370099",
+            "contactType": "customer service",
+            "email": "admin@memurhaber365.com"
+          },
+          "publishingPrinciples": "https://www.memurhaber365.com/kunye/",
+          "sameAs": [
+            "https://www.facebook.com/memurhaber365",
+            "https://twitter.com/memurhaber365",
+            "https://www.instagram.com/memurhaber365"
+          ],
+          "parentOrganization": {
+            "@type": "Organization",
+            "name": "Memur Haber 365 Dijital Medya Platformu"
+          }
         }
-        wp_reset_postdata();
+        </script>';
+
+        echo $news_media_organization;
     }
-
-    if (empty($items)) {
-        return null; // Liste boşsa ItemList şeması oluşturma
-    }
-
-    $item_list_data = [
-        "@type" => "ItemList",
-        "itemListElement" => $items
-        // Haberler.com örneğinde ItemList'in name, description, url gibi alanları yok.
-        // Sadece listenin kendisi var. Biz de bu yapıyı takip ediyoruz.
-    ];
-
-    return $item_list_data;
 }
-
-// Kategori, tekil yazı vb. şema fonksiyonları bu versiyonda kaldırılmıştır.
-// Eğer daha sonra ihtiyacınız olursa tekrar eklenebilir.
-
-?>
+// Yapısal veriyi <head> etiketleri arasına eklemek için wp_head eylemini kullanıyoruz.
+add_action( 'wp_head', 'kunye_sayfasina_ozel_sema_ekle' );
