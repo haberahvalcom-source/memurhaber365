@@ -1,151 +1,315 @@
 <?php
 /**
- * Plugin Name: Otomatik Yapısal Veri Eklentisi
- * Description: WordPress yazılarına otomatik olarak belirli bir yapısal veri ekler.
- * Version: 1.0.0
- * Author: Senin Adın
+ * Plugin Name: Saray Haber SEO Strateji Klonu
+ * Description: Saraymedya tarzı haber sayfası için meta, NewsArticle, ilgili haber, hashtag ve anasayfa şeması üretir.
+ * Version: 1.1.0
+ * Author: Haber Ahval
+ * Text Domain: saray-seo-strateji
  */
 
-// Yapısal veriyi tanımlama
-function otomatik_yapısal_veri_ekle( $content ) {
-    if ( is_singular( 'post' ) ) {
-        $news_article = '<script type="application/ld+json"> {
-            "@context": "https://schema.org",
-            "@type": "NewsArticle",
-            "headline": "Gazipa\u015fa\u2019da Y\u00f6r\u00fcklerin 5 ayl\u0131k yayla mesaisi ba\u015flad\u0131",
-            "name": "Gazipa\u015fa\u2019da Y\u00f6r\u00fcklerin 5 ayl\u0131k yayla mesaisi ba\u015flad\u0131",
-            "inLanguage": "tr-TR",
-            "mainEntityOfPage": {
-                "@type": "WebPage",
-                "@id": "https://www.memurhaber365.com/gazipasada-yoruklerin-5-aylik-yayla-mesaisi-basladi/529910"
-            },
-            "datePublished": "2025-05-19T17:30:00+03:00",
-            "dateModified": "2025-05-19T17:30:26+03:00",
-            "description": "Antalya\u2019n\u0131n Gazipa\u015fa il\u00e7esinde hayvanc\u0131l\u0131kla u\u011fra\u015fan Y\u00f6r\u00fckler, geleneksel yayla g\u00f6\u00e7\u00fcn\u00fc ba\u015flatt\u0131. S\u0131caklar\u0131n artmas\u0131yla Toroslar\u2019\u0131n serin ve verimli ya...",
-            "articleBody": "Gazipa\u015fa\u2019da y\u00fczy\u0131llard\u0131r s\u00fcrd\u00fcr\u00fclen geleneksel yayla g\u00f6\u00e7\u00fc ba\u015flad\u0131. \u0130l\u00e7ede hayvanc\u0131l\u0131kla u\u011fra\u015fan Y\u00f6r\u00fckler, k\u00fc\u00e7\u00fckba\u015f hayvanlar\u0131n\u0131 alarak serin ve verimli otlaklara sahip Toros yaylalar\u0131n\u0131n yolunu tuttu. Bahar\u0131n son g\u00fcnlerinde y\u00fckselen s\u0131cakl\u0131klarla birlikte sahil kesimlerinden yola \u00e7\u0131kan s\u00fcr\u00fc sahipleri, Toroslar\u2019\u0131n y\u00fcksek rak\u0131ml\u0131 yaylalar\u0131na ula\u015fmak i\u00e7in zorlu ama bir o kadar da g\u00f6rkemli bir g\u00f6\u00e7 ser\u00fcvenine \u00e7\u0131k\u0131yor. S\u00fcr\u00fclerin ilerleyi\u015fi, Gazipa\u015fa\u2019n\u0131n do\u011fa harikas\u0131 da\u011f yama\u00e7lar\u0131nda kartpostall\u0131k manzaralar olu\u015fturuyor.\r\n\r\nGeleneksel y\u00f6ntemlerle s\u00fcren yayla yolculu\u011fu boyunca kimi zaman dinlenmek i\u00e7in mola veren \u00fcreticiler, hem hayvanlar\u0131n\u0131 kavurucu s\u0131caklardan koruyor hem de daha kaliteli otlaklarda beslenmelerini sa\u011fl\u0131yor. Y\u00f6r\u00fck k\u00fclt\u00fcr\u00fcn\u00fcn hala canl\u0131 tutuldu\u011fu Gazipa\u015fa\u2019da, Toroslar\u2019\u0131n eteklerine ta\u015f\u0131nan bu gelenek, hem b\u00f6lgenin tar\u0131m ve hayvanc\u0131l\u0131\u011f\u0131na hem de k\u00fclt\u00fcrel miras\u0131na katk\u0131 sa\u011flamaya devam ediyor.",
-            "articleSection": "EKONOM\u0130",
-            "wordCount": 184,
-            "genre": "news",
-            "isFamilyFriendly": "True",
-            "publishingPrinciples": "https://www.memurhaber365.com/gizlilik-ilkeleri",
-            "typicalAgeRange": "7-",
-            "image": {
-                "@type": "ImageObject",
-                "url": "https://www.memurhaber365.com/images/haberler/2025/05/682b40822374a_gazipasada-yoruklerin-5-aylik-yayla-mesaisi-basladi.jpg",
-                "width": 1280,
-                "height": 720,
-                "caption": "Gazipa\u015fa\u2019da Y\u00f6r\u00fcklerin 5 ayl\u0131k yayla mesaisi ba\u015flad\u0131"
-            },
-            "author": {
-                "@type": "Person",
-                "name": "Bar\u0131\u015f Can Safa",
-                "url": "https://www.memurhaber365.com/editor/baris-can-safa",
-                "image": {
-                    "@type": "ImageObject",
-                    "url": "https://www.memurhaber365.com/images/default/profile.jpg",
-                    "width": 128,
-                    "height": 128,
-                    "caption": "Bar\u0131\u015f Can Safa"
-                }
-            },
-            "@id": "https://www.memurhaber365.com/gazipasada-yoruklerin-5-aylik-yayla-mesaisi-basladi/529910#richSnippet"
-        }</script>';
-
-        $organization = '<script type="application/ld+json">{
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            "name": "Memurhaber365",
-            "alternateName": "Güncel Haberler",
-            "url": "https://www.memurhaber365.com",
-            "sameAs": [
-                "https://www.facebook.com/memurhaber365com",
-                "https://x.com/memurhaber365_",
-                "https://www.instagram.com/memurhaber365",
-            	"https://api.whatsapp.com/send?phone=05491995960",
-            "https://www.crunchbase.com/organization/memurhaber365/tech_details",
-            	"https://about.me/memurhaber365",
-            	"https://muckrack.com/media-outlet/memurhaber365",
-            	"https://launch.commons.gc.cuny.edu/tag/memurhaber365-internet-sitesi/"
-            ],
-            "address": {
-                "@type": "PostalAddress",
-                "addressRegion": "TR",
-                "addressCountry": "TR",
-                "addressLocality": "ANTALYA",
-                "streetAddress": "\u015eirinyal\u0131 Mahallesi \u0130smet G\u00f6k\u015fen Cad. 1491 Sokak No:31 Kaya Apt. K:1/1\u00a0\u00a0Muratpa\u015fa,\u00a0Antalya",
-                "postalCode": "07160"
-            },
-            "telephone": "0 (242) 322-0000",
-            "email": "habervaka@gmail.com",
-            "logo": {
-                "@type": "ImageObject",
-                "url": "https://www.memurhaber365.com/wp-content/uploads/2024/01/gh_logo.png",
-                "width": 240,
-                "height": 60,
-                "caption": "Memurhaber365"
-            },
-            "image": {
-                "@type": "ImageObject",
-                "url": "https://www.memurhaber365.com/wp-content/uploads/2024/01/gh_logo.png",
-                "width": 240,
-                "height": 60,
-                "caption": "Memurhaber365"
-            }
-        }</script>';
-
-       // $content .= $news_article;
-        $content .= $organization;
-    }
-    return $content;
-}
-add_filter( 'the_content', 'otomatik_yapısal_veri_ekle' );
 /**
- * Sadece 'Künye' sayfasına 'NewsMediaOrganization' yapısal verisini ekler.
- * Bu fonksiyon, veriyi <head> bölümüne ekler.
+ * İçerikten ilk cümleyi meta açıklama için çeker.
  */
-function kunye_sayfasina_ozel_sema_ekle() {
-    // Sadece 'kunye' URL slug'ına sahip sayfada çalışmasını sağlıyoruz.
-    // Eğer sayfanızın URL'i farklıysa (örneğin /kunyemiz), 'kunye' kısmını ona göre değiştirin.
-    if ( is_page( 'kunye' ) ) {
-        $news_media_organization = '<script type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@type": "NewsMediaOrganization",
-          "name": "Memurhaber365",
-          "alternateName": "Güncel Haberler",
-          "url": "https://www.memurhaber365.com",
-          "logo": "https://www.memurhaber365.com/wp-content/uploads/gh_logo.png",
-          "founder": "Mehmet Çakır",
-          "foundingDate": "2021-01-29",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Fener Mahallesi",
-            "addressLocality": "Muratpaşa",
-            "addressRegion": "Antalya",
-            "postalCode": "07070",
-            "addressCountry": "TR"
-          },
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+90-242-2370099",
-            "contactType": "customer service",
-            "email": "admin@memurhaber365.com"
-          },
-          "publishingPrinciples": "https://www.memurhaber365.com/kunye/",
-          "sameAs": [
-            "https://www.facebook.com/memurhaber365",
-            "https://twitter.com/memurhaber365",
-            "https://www.instagram.com/memurhaber365"
-          ],
-          "parentOrganization": {
-            "@type": "Organization",
-            "name": "Memur Haber 365 Dijital Medya Platformu"
-          }
-        }
-        </script>';
+function saray_seo_get_first_sentence( $text ) {
+    $text = wp_strip_all_tags( $text );
+    $text = preg_replace( '/\s+/', ' ', $text );
 
-        echo $news_media_organization;
+    if ( preg_match( '/^(.{40,260}?[\.\!\?])\s/u', $text, $m ) ) {
+        return trim( $m[1] );
     }
+
+    return mb_substr( $text, 0, 160 );
 }
-// Yapısal veriyi <head> etiketleri arasına eklemek için wp_head eylemini kullanıyoruz.
-add_action( 'wp_head', 'kunye_sayfasina_ozel_sema_ekle' );
+
+/**
+ * HEAD içine:
+ * - Tekil yazıda: meta desc + OG/Twitter + NewsArticle
+ * - Anasayfada: meta desc + OG/Twitter + WebSite + ItemList
+ *
+ * DİKKAT: Kesinlikle <title> üretmiyoruz. Title'ı tema / SEO eklentisi yönetsin.
+ */
+function saray_seo_head_meta() {
+/*
+    // ANASAYFA / BLOG ANA SAYFA
+    if ( is_front_page() || is_home() ) {
+
+        $home_url   = home_url( '/' );
+        $site_name  = get_bloginfo( 'name' );
+        $site_desc  = get_bloginfo( 'description' );
+        $lang       = get_locale();
+        $site_icon  = get_site_icon_url();
+
+        if ( empty( $site_desc ) ) {
+            $site_desc = $site_name . ' - Güncel haberler, son dakika gelişmeler ve öne çıkan içerikler.';
+        }
+
+        // ---- META DESCRIPTION ----
+        echo '<meta name="description" content="' . esc_attr( $site_desc ) . '" />' . "\n";
+        echo '<meta name="robots" content="index,follow" />' . "\n";
+        echo '<link rel="canonical" href="' . esc_url( $home_url ) . '" />' . "\n";
+
+        // ---- OPEN GRAPH ----
+        echo '<meta property="og:type" content="website" />' . "\n";
+        echo '<meta property="og:title" content="' . esc_attr( $site_name ) . '" />' . "\n";
+        echo '<meta property="og:description" content="' . esc_attr( $site_desc ) . '" />' . "\n";
+        echo '<meta property="og:url" content="' . esc_url( $home_url ) . '" />' . "\n";
+        echo '<meta property="og:site_name" content="' . esc_attr( $site_name ) . '" />' . "\n";
+        if ( $site_icon ) {
+            echo '<meta property="og:image" content="' . esc_url( $site_icon ) . '" />' . "\n";
+        }
+
+        // ---- TWITTER CARD ----
+        echo '<meta name="twitter:card" content="summary_large_image" />' . "\n";
+        echo '<meta name="twitter:title" content="' . esc_attr( $site_name ) . '" />' . "\n";
+        echo '<meta name="twitter:description" content="' . esc_attr( $site_desc ) . '" />' . "\n";
+        if ( $site_icon ) {
+            echo '<meta name="twitter:image" content="' . esc_url( $site_icon ) . '" />' . "\n";
+        }
+
+        // ---- JSON-LD: WebSite + SearchAction ----
+        $website_schema = array(
+            '@context'       => 'https://schema.org',
+            '@type'          => 'WebSite',
+            'url'            => $home_url,
+            'name'           => $site_name,
+            'inLanguage'     => $lang,
+            'potentialAction' => array(
+                '@type'       => 'SearchAction',
+                'target'      => $home_url . '?s={search_term_string}',
+                'query-input' => 'required name=search_term_string',
+            ),
+        );
+
+        // ---- JSON-LD: ItemList (Son haberler) ----
+        $latest_query = new WP_Query( array(
+            'posts_per_page'      => 10,
+            'post_status'         => 'publish',
+            'ignore_sticky_posts' => true,
+        ) );
+
+        $items = array();
+        $pos   = 1;
+
+        if ( $latest_query->have_posts() ) {
+            while ( $latest_query->have_posts() ) {
+                $latest_query->the_post();
+                $items[] = array(
+                    '@type'    => 'ListItem',
+                    'position' => $pos,
+                    'url'      => get_permalink(),
+                    'name'     => get_the_title(),
+                );
+                $pos++;
+            }
+            wp_reset_postdata();
+        }
+
+        if ( ! empty( $items ) ) {
+            $item_list = array(
+                '@context' => 'https://schema.org',
+                '@type'    => 'ItemList',
+                'name'     => 'Son Haberler',
+                'itemListElement' => $items,
+            );
+
+            echo '<script type="application/ld+json">' . wp_json_encode( $website_schema ) . '</script>' . "\n";
+            echo '<script type="application/ld+json">' . wp_json_encode( $item_list ) . '</script>' . "\n";
+        } else {
+            // Sadece WebSite şemasını yaz
+            echo '<script type="application/ld+json">' . wp_json_encode( $website_schema ) . '</script>' . "\n";
+        }
+
+        return;
+    }
+*/
+    // TEKİL HABER YAZILARI
+    if ( ! is_singular( 'post' ) ) {
+        return;
+    }
+
+    global $post;
+
+    $post_id   = $post->ID;
+    $title     = get_the_title( $post_id );
+    $permalink = get_permalink( $post_id );
+    $content   = get_post_field( 'post_content', $post_id );
+    $excerpt   = get_the_excerpt( $post_id );
+    $desc      = $excerpt ? $excerpt : saray_seo_get_first_sentence( $content );
+    $lang      = get_locale();
+    $site_name = get_bloginfo( 'name' );
+
+    // Öne çıkan görsel
+    $image_url = '';
+    if ( has_post_thumbnail( $post_id ) ) {
+        $image_url = wp_get_attachment_url( get_post_thumbnail_id( $post_id ) );
+    }
+
+    // ---- META DESC ----
+    echo '<meta name="description" content="' . esc_attr( $desc ) . '" />' . "\n";
+    echo '<meta name="robots" content="index,follow" />' . "\n";
+    echo '<link rel="canonical" href="' . esc_url( $permalink ) . '" />' . "\n";
+
+    // ---- OG ----
+    echo '<meta property="og:type" content="article" />' . "\n";
+    echo '<meta property="og:title" content="' . esc_attr( $title ) . '" />' . "\n";
+    echo '<meta property="og:description" content="' . esc_attr( $desc ) . '" />' . "\n";
+    echo '<meta property="og:url" content="' . esc_url( $permalink ) . '" />' . "\n";
+    echo '<meta property="og:site_name" content="' . esc_attr( $site_name ) . '" />' . "\n";
+    if ( $image_url ) {
+        echo '<meta property="og:image" content="' . esc_url( $image_url ) . '" />' . "\n";
+    }
+
+    // ---- TWITTER ----
+    echo '<meta name="twitter:card" content="summary_large_image" />' . "\n";
+    echo '<meta name="twitter:title" content="' . esc_attr( $title ) . '" />' . "\n";
+    echo '<meta name="twitter:description" content="' . esc_attr( $desc ) . '" />' . "\n";
+    if ( $image_url ) {
+        echo '<meta name="twitter:image" content="' . esc_url( $image_url ) . '" />' . "\n";
+    }
+
+    // ---- JSON-LD NewsArticle ----
+    $date_published = get_the_date( DATE_ATOM, $post_id );
+    $date_modified  = get_the_modified_date( DATE_ATOM, $post_id );
+    $body           = wp_strip_all_tags( $content );
+    $word_count     = str_word_count( $body );
+
+    $categories     = get_the_category( $post_id );
+    $category_names = array();
+    if ( $categories ) {
+        foreach ( $categories as $cat ) {
+            $category_names[] = $cat->name;
+        }
+    }
+
+    $author_id   = $post->post_author;
+    $author_data = array(
+        '@type' => 'Person',
+        'name'  => get_the_author_meta( 'display_name', $author_id ),
+        'url'   => get_author_posts_url( $author_id ),
+    );
+
+    $publisher = array(
+        '@type' => 'Organization',
+        'name'  => $site_name,
+        'url'   => home_url( '/' ),
+    );
+
+    if ( $image_url ) {
+        $publisher['logo'] = array(
+            '@type' => 'ImageObject',
+            'url'   => $image_url,
+        );
+    }
+
+    $news_article = array(
+        '@context'            => 'https://schema.org',
+        '@type'               => 'NewsArticle',
+        'headline'            => $title,
+        'name'                => $title,
+        'inLanguage'          => $lang,
+        'mainEntityOfPage'    => array(
+            '@type' => 'WebPage',
+            '@id'   => $permalink,
+        ),
+        'datePublished'       => $date_published,
+        'dateModified'        => $date_modified,
+        'description'         => $desc,
+        'articleBody'         => $body,
+        'wordCount'           => $word_count,
+        'articleSection'      => $category_names ? implode( ', ', $category_names ) : null,
+        'genre'               => 'news',
+        'isAccessibleForFree' => true,
+        'author'              => $author_data,
+        'publisher'           => $publisher,
+    );
+
+    echo '<script type="application/ld+json">' .
+        wp_json_encode( array_filter( $news_article ) ) .
+        '</script>' . "\n";
+}
+add_action( 'wp_head', 'saray_seo_head_meta', 1 );
+
+/**
+ * Tekil yazı sonuna:
+ * - hashtag'li etiketler
+ * - "Bakmadan Geçme" ilgili haberler
+ * ekler.
+ */
+function saray_seo_content_injection( $content ) {
+    if ( ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() ) {
+        return $content;
+    }
+
+    global $post;
+    $post_id = $post->ID;
+
+    // --- HASHTAG ETİKET BLOĞU ---
+    $tags          = get_the_tags( $post_id );
+    $hashtags_html = '';
+
+    if ( $tags ) {
+        $hashtags_html .= '<div class="saray-hashtags" style="margin-top:20px;margin-bottom:10px;font-size:14px;">';
+        foreach ( $tags as $tag ) {
+            $tag_link = get_tag_link( $tag->term_id );
+            $hashtags_html .= '<a href="' . esc_url( $tag_link ) . '" class="saray-hashtag" style="display:inline-block;margin-right:8px;color:#0066cc;text-decoration:none;">#' . esc_html( $tag->name ) . '</a>';
+        }
+        $hashtags_html .= '</div>';
+    }
+
+    // --- BAKMADAN GEÇME (İLGİLİ HABERLER) ---
+    $related_html = '';
+
+    $tag_ids = $tags ? wp_list_pluck( $tags, 'term_id' ) : array();
+
+    $args = array(
+        'post__not_in'        => array( $post_id ),
+        'posts_per_page'      => 6,
+        'ignore_sticky_posts' => true,
+    );
+
+    if ( $tag_ids ) {
+        $args['tag__in'] = $tag_ids;
+    } else {
+        $cats = wp_get_post_categories( $post_id );
+        if ( $cats ) {
+            $args['category__in'] = $cats;
+        }
+    }
+
+    $q = new WP_Query( $args );
+
+    if ( $q->have_posts() ) {
+        $related_html .= '<div class="saray-related" style="margin-top:25px;">';
+        $related_html .= '<h3 style="font-size:18px;margin-bottom:10px;">Bakmadan Geçme</h3>';
+        $related_html .= '<ul style="list-style:none;margin:0;padding:0;">';
+
+        while ( $q->have_posts() ) {
+            $q->the_post();
+            $r_id   = get_the_ID();
+            $r_link = get_permalink( $r_id );
+            $r_t    = get_the_title( $r_id );
+
+            $thumb = '';
+            if ( has_post_thumbnail( $r_id ) ) {
+                $thumb = get_the_post_thumbnail( $r_id, 'thumbnail', array(
+                    'style' => 'width:70px;height:auto;margin-right:10px;object-fit:cover;',
+                ) );
+            }
+
+            $related_html .= '<li style="display:flex;align-items:center;margin-bottom:8px;">';
+            if ( $thumb ) {
+                $related_html .= '<a href="' . esc_url( $r_link ) . '">' . $thumb . '</a>';
+            }
+            $related_html .= '<a href="' . esc_url( $r_link ) . '" style="text-decoration:none;color:#222;font-size:14px;">' . esc_html( $r_t ) . '</a>';
+            $related_html .= '</li>';
+        }
+
+        $related_html .= '</ul>';
+        $related_html .= '</div>';
+
+        wp_reset_postdata();
+    }
+
+    return $content . $related_html;
+}
+add_filter( 'the_content', 'saray_seo_content_injection', 20 );
